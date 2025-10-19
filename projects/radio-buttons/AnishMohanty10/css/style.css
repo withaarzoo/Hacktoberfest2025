@@ -1,0 +1,35 @@
+/* 1. Hide the default radio button visually */
+.radio-group input[type="radio"] {
+  /* Hides it visually but keeps it accessible */
+  position: absolute;
+  opacity: 0;
+  pointer-events: none; 
+}
+/* 2. Style the label to look like a button/pill */
+.radio-group label {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 5px;
+  cursor: pointer;
+  border-radius: 20px; 
+  border: 2px solid #ccc;
+  background-color: #f4f4f4;
+  color: #333;
+  transition: all 0.3s ease;
+  user-select: none; /* Prevent text selection */
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+}
+
+
+.radio-group label:hover {
+  background-color: #eaeaea;
+}
+/* 2. Style the label when its associated input is checked */
+.radio-group input[type="radio"]:checked + label {
+  background-color: #007bff; /* Primary color */
+  color: white; /* White text on selection */
+  border-color: #007bff; 
+  box-shadow: 0 4px 6px rgba(0, 123, 255, 0.3); /* Subtle lift effect */
+  transform: translateY(-1px);
+}

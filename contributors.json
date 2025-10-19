@@ -606,6 +606,14 @@
     "bio": "A passionate web developer with a knack for creating interactive applications.",
     "github_profile_url": "https://github.com/zeropse",
     "project_netlify_link": "https://modern-sidebar.netlify.app/"
+  },
+  {
+    "name": "Anish Mohanty",
+    "occupation": "Beginner Web Developer",
+    "place": "Pune, India",
+    "bio": "Aspiring web developer eager to learn and contribute to open-source projects.",
+    "github_profile_url": "https://github.com/AnishMohanty10",
+    "project_netlify_link": "https://anishmohanty10.netlify.app/" 
   }
 ]
 
