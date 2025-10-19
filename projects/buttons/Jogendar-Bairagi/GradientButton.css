@@ -1,0 +1,18 @@
+
+<style>
+.btn-gradient {
+  background: linear-gradient(45deg, #ff6a00, #ee0979);
+  border: none;
+  color: white;
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-gradient:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(238, 9, 121, 0.4);
+}
+</style>
