@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyberpunk Chromium Card</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    body {
+        background: radial-gradient(circle at top left, #030014, #000000 80%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        overflow: hidden;
+    }
+
+    .card {
+        position: relative;
+        width: 340px;
+        height: 200px;
+        border-radius: 20px;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.5);
+        box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+        overflow: hidden;
+        backdrop-filter: blur(8px);
+        transition: 0.4s;
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: conic-gradient(from 0deg, #00f0ff, #ff00c8, #00f0ff);
+        animation: rotate 6s linear infinite;
+        z-index: 0;
+        opacity: 0.8;
+    }
+
+    .card::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        background: radial-gradient(circle at top left, #050017, #020010);
+        border-radius: 16px;
+        z-index: 1;
+    }
+
+    @keyframes rotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .card-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .logo {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #00ffff;
+        text-shadow: 0 0 10px #00ffff;
+        margin-bottom: 10px;
+    }
+
+    .chip {
+        width: 40px;
+        height: 30px;
+        background: linear-gradient(45deg, #b3b3b3, #e6e6e6);
+        border-radius: 5px;
+        margin-bottom: 20px;
+        box-shadow: 0 0 5px #00ffff;
+    }
+
+    .card-number {
+        font-size: 1.1rem;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+        color: #fff;
+        text-shadow: 0 0 5px #00ffff;
+    }
+
+    .holder {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .holder-name {
+        font-size: 0.9rem;
+        color: #ff00ff;
+        text-transform: uppercase;
+    }
+
+    .expiry {
+        font-size: 0.9rem;
+        color: #00ffff;
+    }
+
+    /* Neon pulse effect */
+    .glow {
+        animation: glowPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+        0%, 100% { text-shadow: 0 0 10px #00ffff; }
+        50% { text-shadow: 0 0 25px #ff00ff; }
+    }
+
+    /* Floating particles */
+    .particle {
+        position: absolute;
+        background: rgba(0, 255, 255, 0.7);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: float 8s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0) scale(0.5); opacity: 1; }
+        100% { transform: translateY(-800px) scale(0.8); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="card" id="cyberCard">
+    <div class="card-content">
+        <div class="logo">CHROMIUM</div>
+        <div class="chip"></div>
+        <div class="card-number glow">5200 8391 4412 9087</div>
+        <div class="holder">
+            <div class="holder-name">SILENT PROGRAMMER</div>
+            <div class="expiry">12/29</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Floating particles
+    const body = document.body;
+
+    for (let i = 0; i < 20; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        particle.style.width = particle.style.height = `${Math.random() * 5 + 3}px`;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.bottom = `${Math.random() * 100}px`;
+        particle.style.animationDelay = `${Math.random() * 8}s`;
+        body.appendChild(particle);
+    }
+
+    // Card hover rotation effect
+    const card = document.getElementById('cyberCard');
+    card.addEventListener('mousemove', (e) => {
+        const x = e.offsetX / card.offsetWidth - 0.5;
+        const y = e.offsetY / card.offsetHeight - 0.5;
+        card.style.transform = `rotateY(${x * 20}deg) rotateX(${-y * 20}deg)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+</script>
+
+</body>
+          </html>
