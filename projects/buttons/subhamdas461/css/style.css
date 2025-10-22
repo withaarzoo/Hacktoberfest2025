@@ -1,0 +1,84 @@
+body {
+    background: #0d0d0d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.button-wrapper {
+    position: relative;
+}
+
+#quantum-btn {
+    background: linear-gradient(145deg, #0fffc1, #00bcd4);
+    border: none;
+    padding: 20px 40px;
+    font-size: 18px;
+    color: #111;
+    cursor: pointer;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 0 0 15px #0fffc1;
+    transition: all 0.3s ease;
+}
+
+#quantum-btn::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(120deg, transparent, #ffffff22, transparent);
+    transform: rotate(25deg);
+    pointer-events: none;
+    animation: shimmer 3s infinite linear;
+    z-index: 0;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%) rotate(25deg);
+    }
+    100% {
+        transform: translateX(100%) rotate(25deg);
+    }
+}
+
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #0fffc1;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: explode 600ms ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(0.1);
+        opacity: 0;
+    }
+}
