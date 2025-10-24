@@ -606,6 +606,14 @@
     "bio": "A passionate web developer with a knack for creating interactive applications.",
     "github_profile_url": "https://github.com/zeropse",
     "project_netlify_link": "https://modern-sidebar.netlify.app/"
+  },
+  {
+    "name": "Arnab Nath",
+    "occupation": "Software Engineer",
+    "place": "Kolkata, India",
+    "bio": "Passionate about building beautiful and functional web applications and machine learning models.",
+    "github_profile_url": "https://github.com/ArnabNath1",
+    "project_netlify_link": "https://arnabcard.netlify.app/"
   }
 ]
 

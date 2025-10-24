@@ -1,0 +1,127 @@
+body {
+    background: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.complex-card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(60, 60, 60, 0.12);
+    overflow: hidden;
+    width: 350px;
+    position: relative;
+    transition: box-shadow 0.2s;
+}
+
+.complex-card:hover {
+    box-shadow: 0 12px 48px rgba(30, 78, 145, 0.20);
+}
+
+.card-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+}
+
+.card-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.complex-card:hover .card-main-img {
+    transform: scale(1.06);
+}
+
+.card-avatar {
+    position: absolute;
+    bottom: -22px;
+    left: 24px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    background: #eee;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 38px 24px 16px 24px;
+    position: relative;
+}
+
+.card-title {
+    margin: 0 0 8px 0;
+    font-size: 1.4rem;
+    color: #1c3766;
+    font-weight: 600;
+}
+
+.card-tags {
+    margin-bottom: 12px;
+}
+
+.tag {
+    display: inline-block;
+    background: #f5f7fa;
+    color: #4271e2;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 0.9em;
+    margin-right: 7px;
+    margin-bottom: 2px;
+}
+
+.card-description {
+    color: #444;
+    margin-bottom: 18px;
+    line-height: 1.5;
+    font-size: 1em;
+}
+
+.card-button {
+    display: inline-block;
+    background: linear-gradient(90deg, #2877f7 60%, #01d8f7 100%);
+    color: #fff;
+    font-size: 1em;
+    padding: 0.7em 1.5em;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(40, 119, 247, 0.10);
+}
+
+.card-button:hover {
+    background: linear-gradient(90deg, #01d8f7 60%, #2877f7 100%);
+}
+
+.card-footer {
+    padding: 12px 18px;
+    border-top: 1px solid #f1f1f1;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    background: #fafbfc;
+}
+
+.card-footer a {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    transition: transform 0.15s;
+}
+
+.card-footer a:hover {
+    transform: scale(1.3);
+}
