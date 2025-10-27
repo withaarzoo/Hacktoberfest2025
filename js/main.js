@@ -7,6 +7,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const searchForm = document.getElementById("search-form"); //
   const searchInput = document.getElementById("search-input"); //
   const navbar = document.querySelector(".navbar-glass"); //
+  //toggle darkmode feature
+  const toggleButton = document.getElementById('mode-toggle');
+
+toggleButton.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+
+    // Change text when mode changes
+    if (document.body.classList.contains('dark-mode')) {
+        toggleButton.innerText = "Light Mode";
+    } else {
+        toggleButton.innerText = "Dark Mode";
+    }
+});
+
+
 
   // --- State Variables ---
   let allContributors = [];

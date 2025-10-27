@@ -441,3 +441,29 @@ footer {
 .search-button:hover {
     background-color: #31d858;
 }
+body {
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.light-mode {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+}
+#mode-toggle {
+    background-color: #373e47;
+    color: #ffffff;
+    padding: 10px;
+    margin: 10px;
+    font-weight: 800;
+    border-radius: 90px;
+    
+}
+#mode-toggle:hover{
+    background-color: #4b5460;
+    padding:11px;
+}
