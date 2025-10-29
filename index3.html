@@ -1,0 +1,188 @@
+<!--
+Filename: index.html
+Title: Aurora Pulse Button – A Responsive Gradient Glow Button
+Description: A self-contained UI component (HTML/CSS/JS) demonstrating a responsive, accessible gradient button with glowing pulse and keyboard support.
+Place this file at: projects/buttons/your-github-username/index.html
+Replace "your-github-username" with your GitHub username before deploying.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aurora Pulse Button — your-github-username</title>
+
+  <style>
+  /* ---------- style.css (embedded) ---------- */
+  :root{
+    --bg: #071021;
+    --text: #e6eef8;
+    --accent-1: #7c3aed; /* indigo */
+    --accent-2: #ec4899; /* pink */
+    --accent-3: #fb7185; /* rose */
+    --focus-ring: rgba(236,72,153,0.18);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:linear-gradient(180deg, #071021 0%, #081326 100%);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px;
+  }
+  .page{width:100%; max-width:980px; margin:0 auto; padding:28px;}
+  .component-wrap{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:14px;
+    padding:28px;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.7);
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+  .component-title{margin:0 0 6px 0; font-size:20px; letter-spacing:0.2px;}
+  .component-desc{margin:0 0 18px 0; color:rgba(230,238,248,0.85);}
+  .demo-area{display:flex; align-items:center; gap:20px; margin-bottom:20px;}
+
+  /* Aurora Button styles */
+  .aurora-btn{
+    --pad-x: 24px;
+    --pad-y: 14px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding: var(--pad-y) var(--pad-x);
+    font-size:16px;
+    font-weight:600;
+    border-radius:12px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+    background-size: 200% 200%;
+    transition: transform 180ms ease, filter 180ms ease, box-shadow 300ms ease, background-position 600ms ease;
+    transform: translateZ(0);
+    will-change: transform, box-shadow;
+    box-shadow: 0 8px 20px rgba(124,58,237,0.18);
+    outline: none;
+  }
+  .aurora-btn:hover{
+    transform: translateY(-2px) scale(1.02);
+    filter:brightness(1.05);
+    background-position: 100% 50%;
+  }
+  .aurora-btn:active{
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+  }
+  .aurora-btn:focus{
+    box-shadow:
+      0 8px 30px rgba(124,58,237,0.14),
+      0 0 0 6px var(--focus-ring);
+  }
+  .aurora-btn[aria-pressed="true"]{
+    background-position: 100% 50%;
+    box-shadow: 0 12px 30px rgba(236,72,153,0.16);
+    transform: translateY(-2px) scale(1.01);
+  }
+  .btn-text{display:inline-block;}
+  @media (max-width:520px){
+    .aurora-btn{ --pad-x:18px; --pad-y:12px; font-size:15px; }
+    .component-wrap{ padding:18px; border-radius:10px; }
+  }
+  .instructions{margin-top:8px; color:rgba(230,238,248,0.8)}
+  .instructions kbd{
+    background:rgba(255,255,255,0.06);
+    border-radius:6px;
+    padding:4px 6px;
+    font-size:13px;
+    border:1px solid rgba(255,255,255,0.04);
+  }
+  .credits{margin-top:18px; text-align:center; color:rgba(230,238,248,0.6)}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="component-wrap" aria-labelledby="comp-title">
+      <h1 id="comp-title" class="component-title">Aurora Pulse Button</h1>
+      <p class="component-desc">
+        A responsive gradient button with glowing pulse, keyboard support, and accessible ARIA attributes.
+      </p>
+
+      <div class="demo-area">
+        <!-- Accessible button -->
+        <button id="aurora-button"
+                class="aurora-btn"
+                aria-pressed="false"
+                aria-label="Aurora Pulse Button">
+          <span class="btn-text">Click Me ✨</span>
+        </button>
+
+        <!-- Small usage info -->
+        <div class="meta">
+          <div style="font-size:13px; color:rgba(230,238,248,0.75);">
+            <strong>Author:</strong> your-github-username<br>
+            <strong>Type:</strong> HTML/CSS/JS (vanilla)
+          </div>
+        </div>
+      </div>
+
+      <section class="instructions" aria-hidden="false">
+        <h2 style="margin:0 0 8px 0; font-size:16px;">How it works</h2>
+        <ol style="margin:0 0 0 18px; padding:0;">
+          <li>Click or press <kbd>Enter</kbd>/<kbd>Space</kbd> to toggle the button state.</li>
+          <li>Deploy only this folder to Netlify (drag & drop) to get a live URL.</li>
+        </ol>
+      </section>
+    </section>
+
+    <footer class="credits">
+      <small>Created by <strong>your-github-username</strong> • Hacktoberfest 2025</small>
+    </footer>
+  </main>
+
+  <script>
+  /* ---------- main.js (embedded) ---------- */
+  (function () {
+    const btn = document.getElementById('aurora-button');
+    if (!btn) return;
+
+    function setPressed(state) {
+      btn.setAttribute('aria-pressed', String(state));
+      const text = btn.querySelector('.btn-text');
+      if (text) text.textContent = state ? 'Clicked 🎉' : 'Click Me ✨';
+    }
+
+    // Toggle on click
+    btn.addEventListener('click', function () {
+      const current = btn.getAttribute('aria-pressed') === 'true';
+      setPressed(!current);
+    });
+
+    // Keyboard support: ensure Space toggles properly across browsers.
+    btn.addEventListener('keydown', function (e) {
+      if (e.code === 'Space' || e.key === ' ') {
+        e.preventDefault(); // prevent page scroll
+        btn.click();
+      }
+    });
+
+    // Initialize default state
+    setPressed(false);
+
+    // Respect reduced motion
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq && mq.matches) {
+      // remove heavy transitions if user prefers reduced motion
+      btn.style.transition = 'none';
+    }
+  })();
+  </script>
+</body>
+</html>
